@@ -1,0 +1,527 @@
+/* ───────── Nunito Sans autoalojada (public/fuentes, copiada con "npm run fuentes") ───────── */
+@font-face {
+  font-family: "Nunito Sans"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("/fuentes/nunito-sans-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Nunito Sans"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url("/fuentes/nunito-sans-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Nunito Sans"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("/fuentes/nunito-sans-latin-700-normal.woff2") format("woff2");
+}
+
+:root {
+  --verde: #446A48;
+  --verde-oscuro: #2F4C33;
+  --verde-suave: #E3ECE2;
+  --blanco: #FFFFFF;
+  --fondo: #F4F7F3;
+  --texto: #1F2E21;
+  --texto-suave: #5A6B5C;
+  --borde: #CBD7CA;
+  --rojo: #A3332B;
+  --rojo-fondo: #FBEAE8;
+  --radio: 12px;
+  --fuente: "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+html, body { margin: 0; min-height: 100%; }
+
+body {
+  font-family: var(--fuente);
+  font-size: 17px;
+  line-height: 1.5;
+  background: var(--fondo);
+  color: var(--texto);
+}
+
+h1 { color: var(--verde-oscuro); font-size: 1.75rem; margin: 0 0 8px; }
+
+.texto-suave { color: var(--texto-suave); margin: 0; }
+
+/* Oculto a la vista pero presente para lectores de pantalla y gestores de contraseñas.
+   Con !important para que no lo pisen las reglas generales de los inputs. */
+.solo-lectores {
+  position: absolute !important; top: 0; left: 0;
+  width: 1px !important; height: 1px !important; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0 !important; padding: 0 !important;
+}
+
+/* ───────── Pantallas de acceso (login y cambio de contraseña) ───────── */
+.pantalla-centrada {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.tarjeta {
+  background: var(--blanco);
+  border-radius: var(--radio);
+  box-shadow: 0 2px 12px rgba(47, 76, 51, 0.08);
+  padding: 32px;
+}
+
+.tarjeta-acceso { width: 100%; max-width: 420px; display: flex; flex-direction: column; }
+
+.cabecera-acceso { text-align: center; margin-bottom: 24px; }
+
+.logo-acceso { width: 100%; max-width: 280px; height: auto; display: block; margin: 0 auto 8px; }
+.icono-acceso { width: 72px; height: 72px; display: block; margin: 0 auto 8px; }
+
+/* El logo oficial es verde: sobre el fondo verde se convierte en blanco sin tocar el archivo. */
+.logo-blanco { filter: brightness(0) invert(1); }
+
+label { font-weight: 700; color: var(--verde-oscuro); margin: 12px 0 6px; }
+
+input[type="text"], input[type="password"], input[type="email"], input[type="number"],
+input[type="date"], input[type="time"], select, textarea {
+  font: inherit;
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px solid var(--borde);
+  border-radius: 10px;
+  background: var(--blanco);
+  color: var(--texto);
+}
+
+textarea { resize: vertical; min-height: 80px; }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--verde); box-shadow: 0 0 0 3px var(--verde-suave); }
+
+.mensaje-error {
+  background: var(--rojo-fondo);
+  color: var(--rojo);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 16px 0 0;
+  font-weight: 600;
+}
+
+.mensaje-info {
+  background: var(--verde-suave);
+  color: var(--verde-oscuro);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 0 0 8px;
+  font-weight: 600;
+}
+
+/* ───────── Botones grandes ───────── */
+.boton {
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  padding: 14px 28px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--verde);
+  color: var(--blanco);
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+.boton:hover { background: var(--verde-oscuro); }
+.boton:focus-visible { outline: 3px solid var(--verde-suave); outline-offset: 2px; }
+.boton:disabled { opacity: 0.6; cursor: wait; }
+
+.boton-ancho { width: 100%; }
+
+.boton-claro { background: rgba(255, 255, 255, 0.15); }
+.boton-claro:hover { background: rgba(255, 255, 255, 0.28); }
+
+.boton-enlace {
+  font: inherit; background: none; border: 0; color: var(--texto-suave);
+  text-decoration: underline; cursor: pointer; margin-top: 16px; padding: 8px;
+}
+
+/* ───────── Carcasa de la app: barra lateral + contenido ───────── */
+.app { display: flex; min-height: 100vh; }
+
+.lateral {
+  width: 260px;
+  flex-shrink: 0;
+  background: var(--verde);
+  color: var(--blanco);
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  /* La barra lateral se queda fija mientras se desplaza el contenido */
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.marca { margin-bottom: 32px; }
+.marca span { display: block; font-size: 0.95rem; opacity: 0.85; margin-top: 2px; padding-left: 4px; }
+.logo-lateral { width: 100%; max-width: 210px; height: auto; display: block; }
+
+.menu { display: flex; flex-direction: column; gap: 6px; }
+
+.menu-item {
+  color: var(--blanco);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.05rem;
+  padding: 14px 16px;
+  border-radius: 10px;
+}
+
+.menu-item:hover { background: rgba(255, 255, 255, 0.12); }
+.menu-item.activo { background: var(--verde-oscuro); }
+
+.pie-lateral { margin-top: auto; }
+.usuario-actual { margin: 0; font-size: 0.95rem; opacity: 0.9; }
+.pie-lateral .boton + .boton, .pie-lateral .usuario-actual + .boton { margin-top: 10px; }
+.aviso-lateral { margin-top: 8px; font-weight: 700; opacity: 1; }
+
+.contenido { flex: 1; padding: 40px; min-width: 0; outline: none; }
+
+h2 { color: var(--verde-oscuro); font-size: 1.3rem; margin: 0 0 16px; }
+
+.cabecera-vista {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; flex-wrap: wrap; margin-bottom: 24px;
+}
+.cabecera-vista h1 { margin: 0; }
+.cabecera-vista .boton { margin-top: 0; }
+
+.boton-secundario { background: var(--verde-suave); color: var(--verde-oscuro); }
+.boton-secundario:hover { background: var(--borde); }
+
+/* ───────── Formularios de alta y edición ───────── */
+.formulario { margin-bottom: 24px; }
+.rejilla-campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 4px 24px; }
+.campo { display: flex; flex-direction: column; }
+.ayuda { color: var(--texto-suave); font-size: 0.85rem; margin-top: 4px; }
+.botonera { display: flex; justify-content: flex-end; gap: 12px; flex-wrap: wrap; }
+
+/* ───────── Tablas ───────── */
+.tabla-contenedor { background: var(--blanco); border-radius: var(--radio); box-shadow: 0 2px 12px rgba(47, 76, 51, 0.08); overflow-x: auto; }
+.tabla { width: 100%; border-collapse: collapse; }
+.tabla th, .tabla td { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--verde-suave); vertical-align: middle; }
+.tabla th { color: var(--verde-oscuro); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.03em; background: var(--fondo); }
+.tabla tbody tr:last-child td { border-bottom: 0; }
+.tabla tbody tr:hover { background: #FAFCFA; }
+
+.fila-inactiva td { color: var(--texto-suave); }
+.tabla .numero { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Buscador y filtros */
+.barra-filtros { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; margin-bottom: 8px; }
+.barra-filtros input[type="search"] {
+  font: inherit; flex: 1; min-width: 240px; max-width: 480px;
+  padding: 12px 14px; border: 2px solid var(--borde); border-radius: 10px; background: var(--blanco);
+}
+.barra-filtros input[type="search"]:focus { outline: none; border-color: var(--verde); box-shadow: 0 0 0 3px var(--verde-suave); }
+.contador { margin: 4px 0 16px; font-size: 0.95rem; }
+.vacio { padding: 24px 0; }
+
+/* Casillas con texto (checkbox) */
+.casilla { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--verde-oscuro); cursor: pointer; margin: 16px 0 0; flex-wrap: wrap; }
+.casilla input { width: 22px; height: 22px; accent-color: var(--verde); margin: 0; cursor: pointer; }
+.casilla .ayuda { font-weight: 400; margin: 0; }
+.barra-filtros .casilla { margin: 0; }
+
+/* Campo con "€" al final */
+.con-sufijo { position: relative; }
+.con-sufijo input { padding-right: 40px; text-align: right; }
+.con-sufijo span { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: var(--texto-suave); font-weight: 700; }
+
+.acciones-fila { display: flex; gap: 8px; flex-wrap: nowrap; justify-content: flex-end; }
+.tabla .col-acciones { text-align: right; }
+.boton-pequeno {
+  font: inherit; font-size: 0.9rem; font-weight: 700;
+  padding: 8px 12px; border-radius: 8px; cursor: pointer;
+  border: 2px solid var(--borde); background: var(--blanco); color: var(--verde-oscuro);
+  white-space: nowrap;
+}
+.boton-pequeno:hover { border-color: var(--verde); }
+.boton-pequeno:disabled { opacity: 0.6; cursor: wait; }
+.boton-peligro { color: var(--rojo); }
+.boton-peligro:hover { border-color: var(--rojo); background: var(--rojo-fondo); }
+.boton.boton-peligro-relleno { background: var(--rojo); color: var(--blanco); }
+.boton.boton-peligro-relleno:hover { background: #87271F; }
+.resumen-pago { font-weight: 700; font-size: 1.1rem; color: var(--verde-oscuro); margin: 0 0 8px; }
+.motivo { max-width: 32ch; }
+
+.etiqueta { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.85rem; font-weight: 700; white-space: nowrap; }
+.etiqueta-verde { background: var(--verde-suave); color: var(--verde-oscuro); }
+.etiqueta-ambar { background: #FDF1DC; color: #8A5A00; }
+.etiqueta-roja { background: var(--rojo-fondo); color: var(--rojo); }
+.etiqueta-gris { background: #ECEEEC; color: #5F665F; }
+.etiqueta-azul { background: #E3EEF7; color: #24527A; }
+
+/* Estado del pago (admin): desplegable con el color de la etiqueta */
+.selector-estado {
+  font: inherit; font-size: 0.85rem; font-weight: 700; border: 1px solid transparent; border-radius: 999px;
+  padding: 4px 8px; cursor: pointer; width: auto; max-width: 100%;
+}
+.selector-estado:focus-visible { outline: none; border-color: var(--verde); box-shadow: 0 0 0 3px var(--verde-suave); }
+.selector-estado:disabled { opacity: 0.6; cursor: progress; }
+.barra-filtros select { width: auto; flex: 0 0 auto; }
+
+/* Historial de un pago */
+.lista-historial { list-style: none; margin: 0 0 8px; padding: 0; max-height: 60vh; overflow: auto; }
+.entrada-historial { border-left: 3px solid var(--verde-suave); padding: 8px 0 8px 14px; margin-bottom: 8px; }
+.entrada-historial.accion-anulacion { border-left-color: var(--rojo); }
+.entrada-historial.accion-restauracion { border-left-color: var(--verde); }
+.entrada-detalle { margin: 4px 0 0; padding-left: 18px; }
+.entrada-detalle li { margin: 2px 0; overflow-wrap: anywhere; }
+
+/* ───────── Ventana (contraseña temporal) ───────── */
+.dialogo {
+  border: 0; border-radius: var(--radio); padding: 32px; max-width: 480px; width: calc(100% - 32px);
+  box-shadow: 0 10px 40px rgba(31, 46, 33, 0.25); color: var(--texto);
+}
+.dialogo::backdrop { background: rgba(31, 46, 33, 0.55); }
+/* Aviso de inactividad: el fondo se difumina para que nadie que pase lea los datos de la pantalla. */
+#dialogo-inactividad::backdrop {
+  background: rgba(31, 46, 33, 0.85);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.contrasena-temporal {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
+  font-size: 1.6rem; font-weight: 700; letter-spacing: 0.04em; text-align: center;
+  background: var(--fondo); border: 2px dashed var(--verde); border-radius: 10px;
+  padding: 16px; margin: 16px 0; user-select: all; word-break: break-all;
+}
+.aviso { background: #FDF1DC; color: #6B4600; border-radius: 10px; padding: 12px 14px; }
+
+/* ───────── Pagos ───────── */
+.selector-mes { display: flex; align-items: center; gap: 16px; margin: 0 0 16px; }
+.titulo-mes { margin: 0; min-width: 13ch; text-align: center; font-size: 1.25rem; }
+.selector-mes .boton-pequeno:disabled { opacity: 0.4; cursor: default; }
+.sin-salto { white-space: nowrap; }
+
+.lista-duplicados { margin: 0 0 8px; padding-left: 20px; }
+.lista-duplicados:empty { display: none; }
+.lista-duplicados li { margin: 4px 0; font-weight: 600; }
+.dialogo-ancho { width: min(900px, calc(100vw - 32px)); max-width: none; }
+.visor-justificante[hidden], .dialogo .botonera a.boton[hidden] { display: none; }
+.visor-justificante { background: #ECEEEC; border-radius: var(--radio); display: flex; justify-content: center; max-height: 70vh; overflow: auto; }
+.visor-justificante img { max-width: 100%; height: auto; display: block; }
+.dialogo .botonera a.boton { text-decoration: none; display: inline-flex; align-items: center; }
+.archivo-actual { margin: 6px 0 0; font-size: 0.95rem; }
+input[type="file"] { font: inherit; width: 100%; padding: 10px 0; }
+.boton-justificante { white-space: nowrap; }
+
+.importe-grande {
+  font-size: 2.2rem; font-weight: 700; color: var(--verde-oscuro);
+  text-align: center; margin: 8px 0 12px; font-variant-numeric: tabular-nums;
+}
+
+/* ───────── Aviso de versión nueva ───────── */
+.aviso-version {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  max-width: calc(100% - 32px);
+  background: var(--verde-oscuro); color: var(--blanco);
+  padding: 14px 18px; border-radius: var(--radio);
+  box-shadow: 0 10px 30px rgba(31, 46, 33, 0.3); z-index: 10; font-weight: 600;
+}
+.aviso-version .boton { margin-top: 0; background: var(--blanco); color: var(--verde-oscuro); padding: 10px 20px; }
+.aviso-version .boton:hover { background: var(--verde-suave); }
+#boton-instalar { margin: 0 0 16px; }
+
+@media (max-width: 760px) {
+  .app { flex-direction: column; }
+  .lateral { width: 100%; position: static; height: auto; }
+  .contenido { padding: 24px; }
+  .botonera .boton { flex: 1; }
+}
+
+/* Enlaces con aspecto de botón pequeño (p. ej. «Registro», «‹ Pacientes») */
+a.boton-pequeno { display: inline-block; text-decoration: none; }
+
+/* Registro del paciente (Fase 3) */
+.migas { margin-bottom: 12px; }
+.tabla tbody th[scope="row"] { text-transform: none; letter-spacing: 0; font-size: 1rem; background: transparent; color: var(--texto); }
+.tabla tbody tr.fila-actual { background: #F7FAF6; }
+.tabla tbody tr.fila-futura { color: var(--texto-suave); }
+.tabla tbody tr:last-child th { border-bottom: 0; }
+.saldo-debe { color: var(--rojo); font-weight: 700; }
+.saldo-favor { color: var(--verde); font-weight: 700; }
+.tarjeta-saldo {
+  display: flex; flex-direction: column; gap: 2px; align-items: flex-end;
+  background: var(--blanco); border-radius: var(--radio); padding: 12px 18px; box-shadow: 0 2px 12px rgba(47, 76, 51, 0.08);
+}
+.tarjeta-saldo strong { font-size: 1.4rem; }
+.tarjeta-saldo.saldo-debe strong { color: var(--rojo); }
+.tarjeta-saldo.saldo-favor strong, .tarjeta-saldo.saldo-cero strong { color: var(--verde-oscuro); }
+.tarjeta-saldo.saldo-debe, .tarjeta-saldo.saldo-favor { font-weight: 400; color: var(--texto); }
+.sesiones-editables { display: inline-flex; gap: 8px; align-items: center; justify-content: flex-end; }
+.tabla .campo-sesiones { width: 4.5em; padding: 8px 10px; text-align: right; }
+.apuntar-sesiones { margin-bottom: 20px; }
+.apuntar-sesiones h2 { margin-top: 0; font-size: 1.1rem; }
+.fila-apuntar { display: flex; gap: 16px; align-items: flex-end; flex-wrap: wrap; }
+.fila-apuntar .campo { margin: 0; }
+.fila-apuntar select { width: auto; min-width: 220px; }
+.fila-apuntar input { width: 7em; }
+.fila-apuntar .boton { margin: 0; }
+.nota { margin-top: 16px; font-size: 0.9rem; }
+
+/* Sesiones del mes (Fase 3) */
+.barra-guardar {
+  position: sticky; top: 0; z-index: 2;
+  display: flex; align-items: center; gap: 12px; justify-content: flex-end;
+  background: var(--verde-suave); border-radius: 10px; padding: 10px 14px; margin-bottom: 12px;
+}
+.barra-guardar .texto-cambios { margin-right: auto; font-weight: 700; color: var(--verde-oscuro); }
+.barra-guardar .boton { margin: 0; }
+.tabla .campo-cambiado { border-color: var(--verde); background: #FFFBEA; }
+.enlace-paciente { color: var(--verde-oscuro); font-weight: 700; }
+.tabla tbody th .etiqueta { margin-left: 8px; }
+
+/* Inicio: resumen del mes (Fase 3) */
+.rejilla-resumen { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-top: 20px; }
+.tarjeta-resumen {
+  display: flex; flex-direction: column; gap: 6px;
+  background: var(--blanco); border-radius: var(--radio); padding: 24px;
+  box-shadow: 0 2px 12px rgba(47, 76, 51, 0.08);
+  border-top: 5px solid var(--verde);
+  text-decoration: none; color: var(--texto);
+}
+.tarjeta-resumen:hover, .tarjeta-resumen:focus-visible { box-shadow: 0 4px 18px rgba(47, 76, 51, 0.18); }
+.tarjeta-resumen.tarjeta-rojo { border-top-color: var(--rojo); }
+.tarjeta-resumen.tarjeta-ambar { border-top-color: #D99A1E; }
+.resumen-titulo { font-weight: 700; color: var(--verde-oscuro); }
+.resumen-cifra { font-size: 2.2rem; color: var(--verde-oscuro); font-variant-numeric: tabular-nums; }
+.tarjeta-rojo .resumen-cifra { color: var(--rojo); }
+.tarjeta-ambar .resumen-cifra { color: #8A5A00; }
+.resumen-detalle { color: var(--texto-suave); font-size: 0.95rem; }
+.resumen-enlace { margin-top: auto; padding-top: 10px; font-weight: 700; color: var(--verde); }
+
+/* ───────── Impresión (Fase 4, paso 4.1) ───────── */
+.cabecera-impresion { display: none; }
+.solo-impresion { display: none; } /* p. ej. «Con justificante» en lugar del botón «Ver imagen» */
+
+@media print {
+  @page { size: A4; margin: 15mm 12mm; }
+  html, body { background: #FFFFFF; }
+  body { font-size: 11pt; }
+  /* Que se impriman los colores (saldos en rojo/verde, etiquetas) */
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  /* Fuera: menú lateral, avisos flotantes y todo lo que es para manejar la app */
+  .lateral, .aviso-version, #boton-instalar,
+  .boton, .boton-pequeno, .boton-peligro, .boton-enlace,
+  .barra-filtros, .barra-guardar, .apuntar-sesiones, .formulario, .migas,
+  .tabla .col-acciones, .resumen-enlace, .nota { display: none !important; }
+
+  .solo-impresion { display: inline-block !important; }
+
+  /* Cabecera con el logo verde original (en pantalla va en blanco sobre el menú) */
+  /* Solo con la app abierta (no en el login) */
+  body:has(#pantalla-app:not([hidden])) .cabecera-impresion {
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 2px solid var(--verde); padding-bottom: 8px; margin-bottom: 16px;
+  }
+  .logo-impresion { height: 18mm; width: auto; }
+  .fecha-impresion { font-size: 9pt; color: var(--texto-suave); }
+
+  /* Contenido a todo el ancho */
+  .app { display: block; min-height: 0; }
+  .contenido { padding: 0; }
+  h1 { font-size: 18pt; margin: 0 0 6pt; }
+  .selector-mes { margin: 0 0 8pt; }
+  .titulo-mes { text-align: left; min-width: 0; font-size: 13pt; }
+
+  /* Tablas: sin sombras ni scroll, la cabecera se repite en cada página y las filas no se parten */
+  .tabla-contenedor, .tarjeta, .tarjeta-saldo, .tarjeta-resumen { box-shadow: none; border: 1px solid var(--borde); overflow: visible; }
+  /* Letra algo menor para que quepan las 8 columnas en un A4 vertical */
+  .tabla { font-size: 9pt; }
+  .tabla th, .tabla td { padding: 4pt 5pt; }
+  .tabla th { font-size: 8pt; letter-spacing: 0; }
+  .tabla tbody th[scope="row"] { font-size: 9pt; }
+  .tabla small { font-size: 7.5pt; }
+  .tabla thead { display: table-header-group; }
+  .tabla tr, .tarjeta-resumen { break-inside: avoid; }
+  .tabla tbody tr:hover { background: transparent; }
+  a { color: inherit; text-decoration: none; }
+
+  /* Casillas y desplegables de las tablas se imprimen como texto */
+  .tabla input, .tabla select { border: 0; background: transparent; padding: 0; box-shadow: none; appearance: none; -webkit-appearance: none; }
+  .tabla .campo-sesiones { width: 3em; text-align: right; }
+  .tabla input::placeholder { color: transparent; }
+
+  /* Inicio: las tres tarjetas en fila */
+  .rejilla-resumen { grid-template-columns: repeat(3, 1fr); gap: 8pt; }
+  .resumen-cifra { font-size: 18pt; }
+
+  /* Con un diálogo abierto (p. ej. el historial de un pago) se imprime solo el diálogo */
+  body:has(dialog[open]) .app { display: none; }
+  /* Un diálogo modal se dibuja por encima de todo: se baja para dejar ver la cabecera con el logo */
+  dialog[open] { position: absolute; top: 0; left: 0; margin: 24mm 0 0; box-shadow: none; border: 0; width: auto; max-width: none; max-height: none; padding: 0; overflow: visible; }
+  dialog::backdrop { display: none; }
+  .lista-historial, .visor-justificante { max-height: none; overflow: visible; }
+  .entrada-historial { break-inside: avoid; }
+}
+
+/* Documentos (Fase 4): cabecera con logo y datos de la clínica */
+.doc-previa { background: var(--blanco); border: 1px solid var(--borde); border-radius: var(--radio); padding: 24px; margin-bottom: 24px; }
+.doc-cabecera { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
+.doc-logo { height: 70px; width: auto; flex-shrink: 0; }
+.doc-clinica { display: flex; flex-direction: column; align-items: flex-end; text-align: right; font-size: 0.9rem; color: var(--texto-suave); gap: 1px; }
+.doc-clinica strong { color: var(--verde-oscuro); font-size: 1.05rem; }
+.titulo-historial-clinica { margin-top: 8px; }
+
+/* Documento «Resumen de pagos» (Fase 4, paso 4.3): en pantalla, una hoja A4 */
+.acciones-registro { margin: -8px 0 20px; }
+.doc-controles.tarjeta { margin-bottom: 20px; }
+.doc-tipo { border: 0; padding: 0; margin: 0 0 16px; display: flex; gap: 24px; flex-wrap: wrap; align-items: center; }
+.doc-tipo legend { font-weight: 700; color: var(--verde-oscuro); margin-bottom: 8px; float: left; width: 100%; }
+.doc-tipo .casilla { margin: 0; }
+.doc-descarga { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 16px; }
+.doc-descarga .boton { margin: 0; }
+.documento {
+  background: var(--blanco); color: var(--texto);
+  max-width: 210mm; margin: 0 auto 32px; padding: 16mm 15mm;
+  box-shadow: 0 2px 16px rgba(47, 76, 51, 0.15); border-radius: 4px;
+  font-size: 0.95rem;
+}
+.documento .doc-logo { height: 64px; }
+.doc-titulo { margin: 20px 0 8px; font-size: 1.6rem; }
+.doc-aviso {
+  border: 2px solid var(--verde-oscuro); border-radius: 6px; padding: 8px 12px;
+  font-weight: 700; color: var(--verde-oscuro); text-align: center; text-transform: uppercase; letter-spacing: 0.04em;
+  margin: 0 0 16px;
+}
+.doc-datos { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0 0 16px; }
+.doc-datos dt { font-weight: 700; color: var(--verde-oscuro); }
+.doc-datos dd { margin: 0; }
+.doc-cifras { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 0 0 20px; }
+.doc-cifras > div { border: 1px solid var(--borde); border-radius: 6px; padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; }
+.doc-cifras span { font-size: 0.8rem; color: var(--texto-suave); }
+.doc-cifras .doc-cifra-final { border-color: var(--verde-oscuro); }
+.documento h2 { font-size: 1.1rem; margin: 18px 0 8px; }
+.doc-tabla { border: 1px solid var(--borde); margin-bottom: 8px; font-size: 0.9rem; }
+.doc-tabla th, .doc-tabla td { padding: 6px 10px; }
+.doc-tabla tfoot th, .doc-tabla tfoot td { font-weight: 700; border-top: 2px solid var(--verde); border-bottom: 0; background: var(--fondo); text-transform: none; letter-spacing: 0; font-size: 0.9rem; color: var(--verde-oscuro); }
+.doc-nota { font-size: 0.8rem; color: var(--texto-suave); margin: 16px 0 0; }
+.doc-pie { font-size: 0.8rem; color: var(--texto-suave); border-top: 1px solid var(--borde); padding-top: 6px; margin: 16px 0 0; text-align: center; }
+
+@media (max-width: 760px) {
+  .doc-cifras { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media print {
+  /* El documento lleva su propia cabecera con el logo y los datos de la clínica */
+  body:has(.documento) .cabecera-impresion, .doc-controles { display: none !important; }
+  .documento { box-shadow: none; border-radius: 0; padding: 0; margin: 0; max-width: none; font-size: 10pt; page: documento; }
+  .documento .doc-logo { height: 16mm; }
+  .doc-cifras { grid-template-columns: repeat(4, 1fr); }
+  .doc-tabla, .doc-tabla tfoot th, .doc-tabla tfoot td { font-size: 9pt; }
+  .doc-tabla tfoot { display: table-row-group; } /* el total solo al final, no en cada página */
+}
+/* Pie en cada página con el aviso y el número de página (Edge y Chrome; Safari lo muestra al final). */
+@page documento {
+  @bottom-center { content: "Documento informativo, no es una factura · Página " counter(page) " de " counter(pages); font-family: "Nunito Sans", Arial, sans-serif; font-size: 8pt; color: #5A6B5C; }
+}

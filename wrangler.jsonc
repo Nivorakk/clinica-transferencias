@@ -1,0 +1,46 @@
+// Configuración del Worker de Transferencias Clínica.
+// Aquí NUNCA van contraseñas, claves ni tokens (eso va con "wrangler secret put" o en .dev.vars).
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "clinica-transferencias",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+
+  // Dirección gratuita *.workers.dev. Las preview URLs se desactivan
+  // para que no exista ninguna otra dirección sin proteger.
+  "workers_dev": true,
+  "preview_urls": false,
+
+  // Archivos estáticos (HTML, CSS, JS) de la carpeta /public.
+  // /api/* y /sw.js pasan siempre por el Worker primero (sw.js lleva dentro la versión publicada).
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/sw.js"]
+  },
+
+  // Identificador de cada versión publicada: cambia en cada "npm run deploy" y sirve para
+  // que el service worker detecte que hay una versión nueva de la app.
+  "version_metadata": { "binding": "VERSION_APP" },
+
+  // Base de datos D1 (creada con jurisdicción UE).
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "clinica-db",
+      // Pon aquí el id de TU base de datos: npx wrangler d1 create clinica-db --jurisdiction eu
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  // Bucket R2 para los justificantes (jurisdicción UE, nunca público).
+  "r2_buckets": [
+    {
+      "binding": "JUSTIFICANTES",
+      "bucket_name": "clinica-justificantes",
+      "jurisdiction": "eu"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "clinica-transferencias",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "App web para que una clínica de psicología registre las transferencias de sus pacientes y archive los justificantes. Cloudflare Workers + D1 + R2.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "crear-admin": "node scripts/crear-admin.js",
+    "crear-admin-local": "node scripts/crear-admin.js --local",
+    "fuentes": "node scripts/copiar-fuentes.js",
+    "test": "node tests/ejecutar.mjs",
+    "test:detalle": "node tests/ejecutar.mjs --detalle"
+  },
+  "devDependencies": {
+    "@fontsource/nunito-sans": "^5.3.1",
+    "wrangler": "^4"
+  }
+}

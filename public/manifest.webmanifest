@@ -1,0 +1,20 @@
+{
+  "id": "/",
+  "name": "Transferencias Clínica",
+  "short_name": "Transferencias",
+  "description": "Registro de transferencias y justificantes de Clínica de Psicología.",
+  "lang": "es-ES",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F4F7F3",
+  "theme_color": "#446A48",
+  "icons": [
+    { "src": "/img/icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/img/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Pacientes", "url": "/#pacientes", "icons": [{ "src": "/img/icono-192.png", "sizes": "192x192" }] }
+  ]
+}

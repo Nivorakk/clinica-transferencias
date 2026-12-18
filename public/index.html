@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transferencias Clínica</title>
+  <meta name="description" content="Registro de transferencias de Clínica de Psicología">
+  <meta name="theme-color" content="#446A48">
+  <meta name="application-name" content="Transferencias Clínica">
+  <!-- Instalación como app (Edge/Chrome usan el manifest; Safari en Mac, también el apple-touch-icon) -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/img/logo-clinica-icono.svg" type="image/svg+xml">
+  <link rel="icon" href="/img/icono-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/img/icono-192.png">
+  <meta name="apple-mobile-web-app-title" content="Transferencias">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="/css/estilos.css">
+  <script type="module" src="/js/app.js"></script>
+  <script type="module" src="/js/pwa.js"></script>
+</head>
+<body>
+
+  <!-- Cargando: se ve mientras se comprueba si hay sesión -->
+  <div id="pantalla-cargando" class="pantalla-centrada">
+    <p class="texto-suave">Cargando…</p>
+  </div>
+
+  <!-- Login -->
+  <div id="pantalla-login" class="pantalla-centrada" hidden>
+    <form id="form-login" class="tarjeta tarjeta-acceso" novalidate>
+      <div class="cabecera-acceso">
+        <h1 class="solo-lectores">Clínica de Psicología</h1>
+        <img src="/img/logo-clinica.svg" alt="Clínica de Psicología" class="logo-acceso">
+        <p class="texto-suave">Registro de transferencias</p>
+      </div>
+      <p id="login-aviso" class="mensaje-info" role="status" hidden></p>
+      <label for="login-usuario">Usuario</label>
+      <input id="login-usuario" name="usuario" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+      <label for="login-contrasena">Contraseña</label>
+      <input id="login-contrasena" name="contrasena" type="password" autocomplete="current-password" required>
+      <p id="login-error" class="mensaje-error" role="alert" hidden></p>
+      <button type="submit" class="boton boton-ancho">Entrar</button>
+    </form>
+  </div>
+
+  <!-- Cambio obligatorio de contraseña -->
+  <div id="pantalla-cambiar" class="pantalla-centrada" hidden>
+    <form id="form-cambiar" class="tarjeta tarjeta-acceso" novalidate>
+      <div class="cabecera-acceso">
+        <img src="/img/logo-clinica-icono.svg" alt="" class="icono-acceso">
+        <h1>Nueva contraseña</h1>
+        <p class="texto-suave">Antes de continuar, elige una contraseña nueva de al menos 12 caracteres.</p>
+      </div>
+      <!-- Campo oculto para que el gestor de contraseñas sepa a qué usuario pertenece -->
+      <input id="cambiar-usuario" type="text" autocomplete="username" class="solo-lectores" tabindex="-1" aria-hidden="true">
+      <label for="cambiar-actual">Contraseña actual</label>
+      <input id="cambiar-actual" type="password" autocomplete="current-password" required>
+      <label for="cambiar-nueva">Contraseña nueva</label>
+      <input id="cambiar-nueva" type="password" autocomplete="new-password" minlength="12" required>
+      <label for="cambiar-repetir">Repite la contraseña nueva</label>
+      <input id="cambiar-repetir" type="password" autocomplete="new-password" minlength="12" required>
+      <p id="cambiar-error" class="mensaje-error" role="alert" hidden></p>
+      <button type="submit" class="boton boton-ancho">Guardar contraseña</button>
+      <button type="button" class="boton-enlace" data-accion="salir">Cerrar sesión</button>
+    </form>
+  </div>
+
+  <!-- Solo se ve al imprimir (ver @media print en estilos.css) -->
+  <header class="cabecera-impresion" aria-hidden="true">
+    <img src="/img/logo-clinica.svg" alt="" class="logo-impresion">
+    <span id="fecha-impresion" class="fecha-impresion"></span>
+  </header>
+
+  <!-- Aplicación -->
+  <div id="pantalla-app" class="app" hidden>
+    <aside class="lateral">
+      <div class="marca">
+        <img src="/img/logo-clinica.svg" alt="Clínica de Psicología" class="logo-lateral logo-blanco">
+        <span>Transferencias</span>
+      </div>
+      <nav class="menu" aria-label="Menú principal">
+        <a href="#inicio" class="menu-item" data-vista="inicio">Inicio</a>
+        <a href="#pagos" class="menu-item" data-vista="pagos">Pagos</a>
+        <a href="#pacientes" class="menu-item" data-vista="pacientes">Pacientes</a>
+        <a href="#sesiones" class="menu-item" data-vista="sesiones">Sesiones del mes</a>
+        <a href="#papelera" class="menu-item" data-vista="papelera" data-solo-admin hidden>Papelera</a>
+        <a href="#usuarios" class="menu-item" data-vista="usuarios" data-solo-admin hidden>Usuarios</a>
+        <a href="#clinica" class="menu-item" data-vista="clinica" data-solo-admin hidden>Datos de la clínica</a>
+      </nav>
+      <div class="pie-lateral">
+        <button type="button" id="boton-instalar" class="boton boton-claro boton-ancho" hidden>⬇ Instalar app</button>
+        <p id="app-usuario" class="usuario-actual"></p>
+        <p id="mi-contrasena-hecho" class="usuario-actual aviso-lateral" role="status" hidden>✓ Contraseña cambiada.</p>
+        <button type="button" id="boton-mi-contrasena" class="boton boton-claro boton-ancho">Mi contraseña</button>
+        <button type="button" class="boton boton-claro boton-ancho" data-accion="salir">Cerrar sesión</button>
+      </div>
+    </aside>
+    <main id="vista" class="contenido" tabindex="-1"></main>
+  </div>
+
+  <!-- Aviso de versión nueva publicada -->
+  <div id="aviso-version" class="aviso-version" role="status" hidden>
+    <span>Hay una versión nueva de la app. Guarda lo que estés haciendo y pulsa «Actualizar».</span>
+    <button type="button" id="aviso-version-boton" class="boton">Actualizar</button>
+  </div>
+
+  <!-- Ventana con la contraseña temporal (se muestra una sola vez) -->
+  <dialog id="dialogo-temporal" class="dialogo" aria-labelledby="temporal-titulo">
+    <h2 id="temporal-titulo">Cuenta creada</h2>
+    <p>Contraseña temporal de <strong id="temporal-nombre"></strong> (usuario <strong id="temporal-usuario"></strong>):</p>
+    <p id="temporal-contrasena" class="contrasena-temporal"></p>
+    <p class="aviso">⚠️ <strong>Solo se muestra esta vez.</strong> Dásela en persona o por un canal seguro. Al entrar por primera vez tendrá que cambiarla.</p>
+    <div class="botonera">
+      <button type="button" id="temporal-copiar" class="boton boton-secundario">Copiar</button>
+      <button type="button" id="temporal-cerrar" class="boton">Hecho, ya la tengo</button>
+    </div>
+  </dialog>
+
+  <!-- Cambiar mi contraseña (cualquier usuario, cuando quiera). Usa la misma ruta que el cambio obligatorio. -->
+  <dialog id="dialogo-mi-contrasena" class="dialogo" aria-labelledby="mi-contrasena-titulo">
+    <form id="form-mi-contrasena" novalidate>
+      <h2 id="mi-contrasena-titulo">Cambiar mi contraseña</h2>
+      <p class="texto-suave">Al cambiarla se cierran las demás sesiones abiertas con tu usuario (por ejemplo, en otro ordenador). En este seguirás dentro.</p>
+      <!-- Campo oculto para que el gestor de contraseñas sepa a qué usuario pertenece -->
+      <input id="mi-contrasena-usuario" type="text" autocomplete="username" class="solo-lectores" tabindex="-1" aria-hidden="true">
+      <label for="mi-contrasena-actual">Contraseña actual</label>
+      <input id="mi-contrasena-actual" type="password" autocomplete="current-password" required>
+      <label for="mi-contrasena-nueva">Contraseña nueva (al menos 12 caracteres)</label>
+      <input id="mi-contrasena-nueva" type="password" autocomplete="new-password" minlength="12" required>
+      <label for="mi-contrasena-repetir">Repite la contraseña nueva</label>
+      <input id="mi-contrasena-repetir" type="password" autocomplete="new-password" minlength="12" required>
+      <p id="mi-contrasena-error" class="mensaje-error" role="alert" hidden></p>
+      <div class="botonera">
+        <button type="button" id="mi-contrasena-cancelar" class="boton boton-secundario">Cancelar</button>
+        <button type="submit" id="mi-contrasena-guardar" class="boton">Cambiar contraseña</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Confirmación de importes de más de 300 € (contra errores de tecleo) -->
+  <dialog id="dialogo-importe" class="dialogo" aria-labelledby="importe-titulo" aria-describedby="importe-texto">
+    <h2 id="importe-titulo">¿El importe es correcto?</h2>
+    <p id="importe-cifra" class="importe-grande"></p>
+    <p id="importe-texto">Es <strong>más de 300 €</strong>. Comprueba que no sobre ni falte ninguna cifra ni la coma de los céntimos.</p>
+    <div class="botonera">
+      <button type="button" id="importe-corregir" class="boton boton-secundario" autofocus>Corregir</button>
+      <button type="button" id="importe-confirmar" class="boton">Sí, es correcto</button>
+    </div>
+  </dialog>
+
+  <!-- Anular un pago (va a la papelera; no se borra) -->
+  <dialog id="dialogo-anular" class="dialogo" aria-labelledby="anular-titulo">
+    <form id="form-anular" method="dialog" novalidate>
+      <h2 id="anular-titulo">Anular pago</h2>
+      <p id="anular-resumen" class="resumen-pago"></p>
+      <p class="texto-suave">El pago irá a la <strong>papelera</strong>: deja de contar en las listas y los totales, pero no se borra y se puede restaurar.</p>
+      <label for="anular-motivo">Motivo de la anulación</label>
+      <textarea id="anular-motivo" rows="3" maxlength="300" required placeholder="Ej.: registrado dos veces, paciente equivocado…"></textarea>
+      <p id="anular-error" class="mensaje-error" role="alert" hidden></p>
+      <div class="botonera">
+        <button type="button" id="anular-cancelar" class="boton boton-secundario" autofocus>Cancelar</button>
+        <button type="submit" id="anular-confirmar" class="boton boton-peligro-relleno">Anular pago</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Eliminar el ARCHIVO de un justificante (el pago se conserva). No se puede deshacer. -->
+  <dialog id="dialogo-eliminar-archivo" class="dialogo" aria-labelledby="eliminar-archivo-titulo">
+    <form id="form-eliminar-archivo" method="dialog" novalidate>
+      <h2 id="eliminar-archivo-titulo">Eliminar archivo del justificante</h2>
+      <p id="eliminar-archivo-resumen" class="resumen-pago"></p>
+      <p class="aviso">⚠️ Se borrarán <strong>para siempre</strong> el archivo de este justificante y <strong>también las versiones anteriores</strong> que se hayan sustituido en este pago. <strong>No se puede deshacer.</strong> El pago se conserva y el historial guarda quién lo ha eliminado, cuándo y por qué.</p>
+      <p class="texto-suave">Úsalo solo si el archivo es un error (por ejemplo, el documento de otro paciente). Si el archivo actual es correcto, después tendrás que volver a subirlo.</p>
+      <label for="eliminar-archivo-motivo">Motivo</label>
+      <textarea id="eliminar-archivo-motivo" rows="3" maxlength="300" required placeholder="Ej.: documento de otro paciente adjuntado por error"></textarea>
+      <label class="casilla" for="eliminar-archivo-entiendo">
+        <input type="checkbox" id="eliminar-archivo-entiendo">
+        <span>Entiendo que el archivo no se podrá recuperar</span>
+      </label>
+      <p id="eliminar-archivo-error" class="mensaje-error" role="alert" hidden></p>
+      <div class="botonera">
+        <button type="button" id="eliminar-archivo-cancelar" class="boton boton-secundario" autofocus>Cancelar</button>
+        <button type="submit" id="eliminar-archivo-confirmar" class="boton boton-peligro-relleno">Eliminar archivo</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Confirmación genérica (posibles duplicados…) -->
+  <dialog id="dialogo-confirmar" class="dialogo" aria-labelledby="confirmar-titulo" aria-describedby="confirmar-texto">
+    <h2 id="confirmar-titulo"></h2>
+    <p id="confirmar-texto"></p>
+    <ul id="confirmar-lista" class="lista-duplicados"></ul>
+    <div class="botonera">
+      <button type="button" id="confirmar-no" class="boton boton-secundario" autofocus></button>
+      <button type="button" id="confirmar-si" class="boton"></button>
+    </div>
+  </dialog>
+
+  <!-- Visor de justificantes (imágenes). Los PDF se abren en una pestaña nueva. -->
+  <dialog id="dialogo-justificante" class="dialogo dialogo-ancho" aria-labelledby="justificante-titulo">
+    <h2 id="justificante-titulo">Justificante</h2>
+    <div class="visor-justificante"><img id="justificante-imagen" alt="Justificante del pago"></div>
+    <p id="justificante-error" class="mensaje-error" role="alert" hidden>No se puede mostrar el justificante: el archivo guardado está vacío, dañado o no se encuentra. Un administrador puede volver a subirlo desde «Editar».</p>
+    <div class="botonera">
+      <a id="justificante-abrir" class="boton boton-secundario" target="_blank" rel="noopener noreferrer">Abrir en pestaña nueva</a>
+      <button type="button" id="justificante-cerrar" class="boton">Cerrar</button>
+    </div>
+  </dialog>
+
+  <!-- Historial de un pago: quién cambió qué y cuándo -->
+  <dialog id="dialogo-historial" class="dialogo dialogo-ancho" aria-labelledby="historial-titulo">
+    <h2 id="historial-titulo">Historial del pago</h2>
+    <p id="historial-resumen" class="resumen-pago"></p>
+    <ol id="historial-lista" class="lista-historial"></ol>
+    <p id="historial-error" class="mensaje-error" role="alert" hidden></p>
+    <div class="botonera">
+      <button type="button" id="historial-cerrar" class="boton" autofocus>Cerrar</button>
+    </div>
+  </dialog>
+
+  <!-- Aviso de inactividad: se muestra 1 minuto antes de cerrar la sesión -->
+  <dialog id="dialogo-inactividad" class="dialogo" aria-labelledby="inactividad-titulo" aria-describedby="inactividad-texto">
+    <h2 id="inactividad-titulo">¿Sigues ahí?</h2>
+    <p id="inactividad-texto">Por seguridad, la sesión se cerrará en <strong id="inactividad-segundos">60</strong> segundos porque no ha habido actividad en los últimos 29 minutos.</p>
+    <div class="botonera">
+      <button type="button" id="inactividad-salir" class="boton boton-secundario">Cerrar sesión</button>
+      <button type="button" id="inactividad-seguir" class="boton" autofocus>Seguir conectado</button>
+    </div>
+  </dialog>
+
+</body>
+</html>
