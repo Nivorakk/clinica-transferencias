@@ -159,6 +159,10 @@ npm test
 
 Run locally: `npm install` → `npx wrangler d1 migrations apply clinica-db --local` → `npm run crear-admin-local` → `npm run dev` → <http://localhost:8787>.
 
+## Licencia
+
+© 2026 Joan (Nivorak). **Todos los derechos reservados.** El código se puede consultar como muestra de trabajo, pero no copiar, usar ni distribuir sin permiso. Ver [LICENSE](LICENSE).
+
 ---
 
 Hecho por **Joan** · [Nivorak](https://github.com/Nivorakk)
